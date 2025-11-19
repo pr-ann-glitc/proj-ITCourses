@@ -8,20 +8,22 @@ namespace ClassesLibr
 {
     public class Teacher
     {
-        public int ID;
-        public string FirstName { get; set; } //имя
-        public Course Course { get; set; }
-        public double Workload { get; set; }
+        public int ID { get; set; }
+        public string Surname { get; set; }
+        public string Name { get; set; } 
+        public List<Course> Courses { get; set; } = new List<Course>();
+        public string Email { get; set; }
+        public string Education { get; set; }
 
-        public Teacher(string first, Course course)
-        {
-            FirstName = first;
-            Course = course;
-        }
+        public Teacher() { }
 
-        public Teacher() 
+        public Teacher(string surname, string name, string email, string education)
         {
-            
+            Surname = surname;
+            Name = name;
+            Email = email;
+            Education = education;
+            Courses = new List<Course>();
         }
     }
 }

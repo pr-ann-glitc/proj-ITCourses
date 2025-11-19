@@ -21,19 +21,33 @@ namespace UICourses
     /// </summary>
     public partial class MainMenu : Window
     {
-        private readonly ICoursesRepository _repository;
+        private readonly ICoursesRepository _coursesRepository;
+        private readonly ITeachersRepository _teachersRepository;
 
         public MainMenu()
         {
             InitializeComponent();
-            _repository = new InMemoryCourses();
+            _coursesRepository = new InMemoryCourses();
+            _teachersRepository = new InMemoryTeachers();
         }
 
         private void OpenListCoursesButton_Click(object sender, RoutedEventArgs e)
         {
-            ListCoursesWindow listCoursesWindow = new ListCoursesWindow(_repository);
+            ListCoursesWindow listCoursesWindow = new ListCoursesWindow(_coursesRepository, _teachersRepository);
             listCoursesWindow.Show();
             this.Hide();
+        }
+
+        private void OpenListTeachersButton_Click(object sender, RoutedEventArgs e)
+        {
+            ListTeachersWindow listTeachersWindow = new ListTeachersWindow(_teachersRepository);
+            listTeachersWindow.Show();
+            this.Hide();
+        }
+
+        private void OpenListStudentsButton_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

@@ -9,9 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ClassesLibr\ClassesLibr.csproj" />
+    <ProjectReference Include="..\ClassesLibr\Domain.csproj" />
     <ProjectReference Include="..\Data.InMemory\Data.InMemory.csproj" />
     <ProjectReference Include="..\Data.Interfaces\Data.Interfaces.csproj" />
+    <ProjectReference Include="..\ITCourses.Services\ITCourses.Services.csproj" />
   </ItemGroup>
 
 </Project>

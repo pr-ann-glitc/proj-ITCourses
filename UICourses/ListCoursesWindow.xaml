@@ -18,10 +18,14 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Path=ID}" Width="auto"/>
                 <DataGridTextColumn Header="Название" Binding="{Binding Path=Name}" Width="auto"/>
-                <DataGridTextColumn Header="Преподаватель" Binding="{Binding Path=Teacher.FirstName}" Width="auto"/>
+                <DataGridTextColumn Header="Преподаватель" Binding="{Binding Path=Teacher.Name}" Width="auto"/>
+                <DataGridTextColumn Header="Дата создания" Binding="{Binding Path=DateCreate, StringFormat='dd.MM.yyyy'}" Width="auto"/>
+                <DataGridTextColumn Header="Дата начала" Binding="{Binding Path=StartDate, StringFormat='dd.MM.yyyy'}" Width="auto"/>
+                <DataGridTextColumn Header="Дата окончания" Binding="{Binding Path=EndDate, StringFormat='dd.MM.yyyy'}" Width="auto"/>
                 <DataGridTextColumn Header="Длительность" Binding="{Binding Path=Duration}" Width="auto"/>
                 <DataGridTextColumn Header="Макс. студентов" Binding="{Binding Path=MaxStudents}" Width="auto"/>
-                <DataGridTextColumn Header="Описание" Binding="{Binding Path=Description}" Width="*"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Path=Description}" Width="auto"/>
+                <DataGridTextColumn Header="Активность" Binding="{Binding Path=IsActivity}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">

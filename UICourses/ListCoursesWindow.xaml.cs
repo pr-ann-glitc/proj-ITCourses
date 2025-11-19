@@ -9,33 +9,42 @@ namespace UICourses
     /// </summary>
     public partial class ListCoursesWindow : Window
     {
-        private readonly ICoursesRepository _repository;
-        public ListCoursesWindow(ICoursesRepository repository)
+        private readonly ICoursesRepository _coursesRepository;
+        private readonly ITeachersRepository _teachersRepository;
+        private string mode = "";
+
+        public ListCoursesWindow(ICoursesRepository coursesRepository, ITeachersRepository teachersRepository)
         {
             InitializeComponent();
-            _repository = repository;
-            ListOfCourses.ItemsSource = _repository.GetAll();
+            _coursesRepository = coursesRepository;
+            _teachersRepository = teachersRepository;
+            UpdateCourseRepository();
         }
+
+        private void UpdateCourseRepository()
+        {
+            ListOfCourses.ItemsSource = _coursesRepository.GetAll();
+        }
+
 
         private void AddCourse_Click(object sender, RoutedEventArgs e)
         {
-            AddCourseWindow addCourseWindow = new AddCourseWindow(_repository);
+            mode = "add";
+            AddOrEditCourseWindow addCourseWindow = new AddOrEditCourseWindow(_coursesRepository, _teachersRepository, mode);
+            
             if (addCourseWindow.ShowDialog() == true)
-                ListOfCourses.Items.Refresh();
+                UpdateCourseRepository();
         }
 
         private void EditCourse_Click(object sender, RoutedEventArgs e)
         {
+            mode = "edit";
             if (ListOfCourses.SelectedItem is Course selectedCourse)
             {
-                EditCourseWindow editWindow = new EditCourseWindow(_repository, selectedCourse);
+                AddOrEditCourseWindow editWindow = new AddOrEditCourseWindow(_coursesRepository, _teachersRepository, selectedCourse, mode);
                 if (editWindow.ShowDialog() == true)
-                {
-                    ListOfCourses.Items.Refresh();
-                }
+                    UpdateCourseRepository();
             }
-
-            
             else
             {
                 MessageBox.Show("Выберите курс для редактирования!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -51,12 +60,17 @@ namespace UICourses
 
                 if (result == MessageBoxResult.Yes)
                 {
-                    if (_repository.Delete(selectedCourse.ID))
+
+                    if (_coursesRepository.Delete(selectedCourse.ID))
                     {
-                        ListOfCourses.Items.Refresh();
+                        UpdateCourseRepository();
                         MessageBox.Show("Курс успешно удален!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                 }
+            }
+            else
+            {
+                MessageBox.Show("Выберите курс для удаления!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 

@@ -1,39 +1,83 @@
-﻿namespace ClassesLibr
+﻿using System;
+
+namespace ClassesLibr
 {
     public class Course
     {
         public int ID { get; set; }
         public string Name { get; set; }
         public Teacher Teacher { get; set; }
-        public int Duration { get; set; }
+        public DateOnly DateCreate { get; set; } = DateOnly.FromDateTime(DateTime.Now);
+
+        private DateOnly startDate = DateOnly.FromDateTime(DateTime.Now);
+        public DateOnly StartDate
+        {
+            get => startDate;
+            set
+            {
+                startDate = value < DateCreate ? DateCreate : value;
+                CalculateEndDate();
+            }
+        }
+
+        public DateOnly EndDate { get; private set; }
+
+        private int duration;
+        public int Duration
+        {
+            get => duration;
+            set
+            {
+                duration = value;
+                CalculateEndDate();
+            }
+        }
+
+        public string Day { get; set; }
+        public TimeOnly StartTime { get; set; }
+        public TimeOnly EndTime { get; set; }
         public List<Student> Students { get; set; } = new List<Student>();
         public int MaxStudents { get; set; }
-        public bool IsActivity { get; set; } = true;
         public string Description { get; set; }
 
-        private static int _nId = 1;
-
-        public Course() 
+        public bool IsActivity
         {
-            ID = _nId++;
-            Students = new List<Student>();
+            get
+            {
+                var today = DateOnly.FromDateTime(DateTime.Now);
+                return today >= StartDate && today <= EndDate;
+            }
         }
 
-        public Course(string name, Teacher teacher, int duration, int maxStudents, string description)
+        public Course()
         {
-            ID = _nId++;
+            Students = new List<Student>();
+            CalculateEndDate();
+        }
+
+        public Course(string name, Teacher teacher, DateOnly startDate, int duration, int maxStudents, string description)
+        {
             Name = name;
             Teacher = teacher;
+            StartDate = startDate;
             Duration = duration;
+            //Day = day;
+            //Time = time;
             MaxStudents = maxStudents;
-            Students = new List<Student>();
-            IsActivity = true;
             Description = description;
+            Students = new List<Student>();
         }
 
-        public override string ToString()
+        private void CalculateEndDate()
         {
-            return $"ID: {ID}\nНазвание: {Name}\nПреподаватель: {Teacher.FirstName}\nДлительность обучения (в месяцах): {Duration}\nМаксимальное число студентов: {MaxStudents}";
+            if (Duration > 0)
+            {
+                EndDate = StartDate.AddMonths(Duration);
+            }
+            else
+            {
+                EndDate = StartDate;
+            }
         }
     }
 }
