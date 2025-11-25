@@ -20,6 +20,7 @@
                 <DataGridTextColumn Header="Фамилия" Binding="{Binding Path=Surname}" Width="auto"/>
                 <DataGridTextColumn Header="Имя" Binding="{Binding Path=Name}" Width="auto"/>
                 <DataGridTextColumn Header="Количество курсов" Binding="{Binding Path=Courses.Count}" Width="auto"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Path=Email}" Width="auto"/>
                 <DataGridTextColumn Header="Образование" Binding="{Binding Path=Education}" Width="auto"/>
             </DataGrid.Columns>
         </DataGrid>

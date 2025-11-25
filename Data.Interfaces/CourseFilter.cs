@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ClassesLibr;
+using Domain;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +10,9 @@ namespace Data.Interfaces
 {
     public record CourseFilter
     {
-        public static CourseFilter filter => new CourseFilter();
-        public bool activity { get; set; }
+        public static CourseFilter Empty  => new CourseFilter();
+        public CourseStatus? Status { get; init; }
+        public DateOnly? StartDate { get; init; }
+        public DateOnly? EndDate { get; init; }
     }
 }

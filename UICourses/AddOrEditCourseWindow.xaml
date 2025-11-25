@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UICourses"
         mc:Ignorable="d"
-        Title="AddOrEditCourseWindow" Height="400" Width="400"
+        Title="AddOrEditCourseWindow" Height="500" Width="400"
         WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
@@ -24,16 +24,17 @@
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
-
-            <Label Content="Название" Grid.Row="0" VerticalAlignment="Center" Margin="0 15 0 5"/>
+            <Label Content="Название" Grid.Row="0" VerticalAlignment="Center" />
             <TextBox x:Name="NameTextBox" Margin="5 15 5 5" Grid.Row="0" Grid.Column="1" ToolTip="Введите название курса"
                  VerticalAlignment="Center"/>
-
             <Label Content="Выбор преподавателя" Grid.Row="1" VerticalAlignment="Center"/>
             <ComboBox x:Name="TeacherComboBox" Grid.Row="1" Grid.Column="1" Margin="5"
                   ToolTip="Выберите преподавателя" VerticalAlignment="Center"
-                      DisplayMemberPath="Name"
+                      DisplayMemberPath="FullName"
                       SelectedValuePath="ID">
             </ComboBox>
 
@@ -53,6 +54,22 @@
             <Label Content="Дата начала" Grid.Row="5" VerticalAlignment="Top"/>
             <TextBox x:Name="StartDateTextBox" Grid.Row="5" Grid.Column="1" ToolTip="Введите дату начала курса (по умолчанию сегодняшняя дата)" Margin="5"
     VerticalAlignment="Center" />
+            <Label Content="День проведения" Grid.Row="6" VerticalAlignment="Top"/>
+            <ComboBox Name="DayCourse" Grid.Column="1" Grid.Row="6"
+                      Margin="5" ToolTip="Выберете день, в который будут проходить занятия в рамках курса">
+                <ComboBoxItem Content="понедельник"/>
+                <ComboBoxItem Content="вторник"/>
+                <ComboBoxItem Content="среда"/>
+                <ComboBoxItem Content="четверг"/>
+                <ComboBoxItem Content="пятница"/>
+                <ComboBoxItem Content="суббота"/>
+                <ComboBoxItem Content="воскресенье"/>
+            </ComboBox>
+            <Label Content="Время начала" Grid.Row="7" VerticalAlignment="Top"/>
+            <TextBox x:Name="StartTimeTextBox" Grid.Row="7" Grid.Column="1" ToolTip="Введите время начала занятия" Margin="5"/>
+            <Label Content="Время окончания" Grid.Row="8" VerticalAlignment="Top"/>
+            <TextBox x:Name="EndTimeTextBox" Grid.Row="8" Grid.Column="1" ToolTip="Введите время окончания занятия" Margin="5"/>
+
         </Grid>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">

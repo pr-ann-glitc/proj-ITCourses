@@ -8,5 +8,6 @@ namespace Data.Interfaces
         List<Teacher> GetAllTeachers();
         bool Update(Teacher teacher);
         bool Delete(int id);
+        List<Teacher> GetAllTeachers(TeacherFilter filter);
     }
 }

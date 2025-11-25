@@ -13,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Xml.Linq;
 
 namespace UICourses
 {
@@ -59,6 +60,16 @@ namespace UICourses
                 TeacherComboBox.SelectedValue = _courseToEdit.Teacher.ID;
             }
             StartDateTextBox.Text = _courseToEdit.StartDate.ToString();
+            StartTimeTextBox.Text = _courseToEdit.StartTime.ToString();
+            EndTimeTextBox.Text = _courseToEdit.EndTime.ToString();
+            foreach (ComboBoxItem item in DayCourse.Items)
+            {
+                if (item.Content.ToString() == _courseToEdit.Day)
+                {
+                    DayCourse.SelectedItem = item;
+                    break;
+                }
+            }
         }
         private bool FindErrors()
         {
@@ -93,7 +104,21 @@ namespace UICourses
             }
 
             if (string.IsNullOrWhiteSpace(StartDateTextBox.Text))
-                StartDateTextBox.Text = DateOnly.FromDateTime(DateTime.Now).ToString();
+            {
+                var result = MessageBox.Show("Вы не заполнили поле даты начала курса. Хотите использовать сегодняшнюю дату?",
+                "Предупреждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    StartDateTextBox.Text = DateOnly.FromDateTime(DateTime.Now).ToString();
+                }
+                else
+                {
+                    StartDateTextBox.Clear();
+                    StartDateTextBox.Focus();
+                    return false;
+                }
+            }
 
             if (!string.IsNullOrWhiteSpace(StartDateTextBox.Text))
             {
@@ -124,6 +149,33 @@ namespace UICourses
                     }
                 }
             }
+            if (DayCourse.SelectedItem == null)
+            {
+                MessageBox.Show("Вы не выбрали день проведения!", "ОШИБКА", MessageBoxButton.OK, MessageBoxImage.Error);
+                DayCourse.Focus();
+                return false;
+            }
+            if (!TimeOnly.TryParse(StartTimeTextBox.Text, out TimeOnly start))
+            {
+                MessageBox.Show("Неверный ввод времени начала!\nВведите в формате чч:мм", "ОШИБКА", MessageBoxButton.OK, MessageBoxImage.Error);
+                StartTimeTextBox.Clear();
+                StartTimeTextBox.Focus();
+                return false;
+            }
+            if (!TimeOnly.TryParse(EndTimeTextBox.Text, out TimeOnly finish))
+            {
+                MessageBox.Show("Неверный ввод времени конца!\nВведите в формате чч:мм", "ОШИБКА", MessageBoxButton.OK, MessageBoxImage.Error);
+                EndTimeTextBox.Clear();
+                EndTimeTextBox.Focus();
+                return false;
+            }
+            if (finish <= start)
+            {
+                MessageBox.Show("Неверный ввод времени конца!\n", "ОШИБКА", MessageBoxButton.OK, MessageBoxImage.Error);
+                EndTimeTextBox.Clear();
+                EndTimeTextBox.Focus();
+                return false;
+            }
             return true;
         }
         private void SaveCourse_Click(object sender, RoutedEventArgs e)
@@ -137,12 +189,16 @@ namespace UICourses
 
                         int selectedTeacherId = (int)TeacherComboBox.SelectedValue;
                         Teacher selectedTeacher = _teachersRepository.GetByID(selectedTeacherId);
+                        string selectedDay = ((ComboBoxItem)DayCourse.SelectedItem).Content.ToString();
                         Course course = new Course
                         (
                             NameTextBox.Text,
                             selectedTeacher,
                             DateOnly.Parse(StartDateTextBox.Text),
                             int.Parse(DurationTextBox.Text),
+                            selectedDay,
+                            TimeOnly.Parse(StartTimeTextBox.Text),
+                            TimeOnly.Parse(EndTimeTextBox.Text),
                             int.Parse(MaxTextBox.Text),
                             DescriptionTextBox.Text
                         );
@@ -179,10 +235,14 @@ namespace UICourses
                             oldTeacher.Courses.Remove(_courseToEdit);
                             selectedTeacher.Courses.Add(_courseToEdit);
                         }
+                        string selectedDay = ((ComboBoxItem)DayCourse.SelectedItem).Content.ToString();
                         _courseToEdit.Name = NameTextBox.Text;
                         _courseToEdit.Teacher = selectedTeacher;
                         _courseToEdit.StartDate = DateOnly.Parse(StartDateTextBox.Text);
                         _courseToEdit.Duration = int.Parse(DurationTextBox.Text);
+                        _courseToEdit.Day = selectedDay;
+                        _courseToEdit.StartTime = TimeOnly.Parse(StartTimeTextBox.Text);
+                        _courseToEdit.EndTime = TimeOnly.Parse(EndTimeTextBox.Text);
                         _courseToEdit.MaxStudents = int.Parse(MaxTextBox.Text);
                         _courseToEdit.Description = DescriptionTextBox.Text;
 

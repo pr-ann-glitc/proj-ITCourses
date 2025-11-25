@@ -1,7 +1,9 @@
-﻿using System;
+﻿using Domain;
+using System;
 
 namespace ClassesLibr
 {
+
     public class Course
     {
         public int ID { get; set; }
@@ -15,7 +17,7 @@ namespace ClassesLibr
             get => startDate;
             set
             {
-                startDate = value < DateCreate ? DateCreate : value;
+                startDate = value;
                 CalculateEndDate();
             }
         }
@@ -40,14 +42,8 @@ namespace ClassesLibr
         public int MaxStudents { get; set; }
         public string Description { get; set; }
 
-        public bool IsActivity
-        {
-            get
-            {
-                var today = DateOnly.FromDateTime(DateTime.Now);
-                return today >= StartDate && today <= EndDate;
-            }
-        }
+        private CourseStatus status = CourseStatus.Created;
+        public CourseStatus Status => GetStatusOnDate(DateOnly.FromDateTime(DateTime.Now));
 
         public Course()
         {
@@ -55,17 +51,18 @@ namespace ClassesLibr
             CalculateEndDate();
         }
 
-        public Course(string name, Teacher teacher, DateOnly startDate, int duration, int maxStudents, string description)
+        public Course(string name, Teacher teacher, DateOnly startDate, int duration, string day, TimeOnly startTime, TimeOnly endTime, int maxStudents, string description)
         {
             Name = name;
             Teacher = teacher;
             StartDate = startDate;
             Duration = duration;
-            //Day = day;
-            //Time = time;
+            Day = day;
+            StartTime = startTime;
+            EndTime = endTime;
             MaxStudents = maxStudents;
             Description = description;
-            Students = new List<Student>();
+            Students = new List<Student>(maxStudents);
         }
 
         private void CalculateEndDate()
@@ -78,6 +75,16 @@ namespace ClassesLibr
             {
                 EndDate = StartDate;
             }
+        }
+
+        public CourseStatus GetStatusOnDate(DateOnly date)
+        {
+            if (date > EndDate)
+                return CourseStatus.Done;
+            else if (date >= StartDate)
+                return CourseStatus.InProgress;
+            else
+                return CourseStatus.Created;
         }
     }
 }

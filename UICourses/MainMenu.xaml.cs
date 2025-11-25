@@ -1,5 +1,6 @@
 ﻿using Data.InMemory;
 using Data.Interfaces;
+using ITCourses.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,12 +24,13 @@ namespace UICourses
     {
         private readonly ICoursesRepository _coursesRepository;
         private readonly ITeachersRepository _teachersRepository;
-
+        private readonly StatisticService _statisticService;
         public MainMenu()
         {
             InitializeComponent();
-            _coursesRepository = new InMemoryCourses();
             _teachersRepository = new InMemoryTeachers();
+            _coursesRepository = new InMemoryCourses(_teachersRepository);
+            _statisticService = new StatisticService(_coursesRepository, _teachersRepository);
         }
 
         private void OpenListCoursesButton_Click(object sender, RoutedEventArgs e)
@@ -48,6 +50,13 @@ namespace UICourses
         private void OpenListStudentsButton_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void OpenStatisticWindowButton_Click(object sender, RoutedEventArgs e)
+        {
+            StatisticsWindow statisticsWindow = new StatisticsWindow(_statisticService);
+            statisticsWindow.Show();
+            this.Hide();
         }
     }
 }

@@ -73,6 +73,11 @@ namespace UICourses
                         UpdateTeachersRepository();
                         MessageBox.Show("Преподаватель успешно удален!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
+                    else
+                    {
+                        MessageBox.Show("Ошибка при удалении!\nПроверьте наличие курсов у преподавателя", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                    }
                 }
             }
             else

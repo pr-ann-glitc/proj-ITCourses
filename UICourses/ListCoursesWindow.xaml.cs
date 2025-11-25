@@ -66,6 +66,11 @@ namespace UICourses
                         UpdateCourseRepository();
                         MessageBox.Show("Курс успешно удален!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
+                    else
+                    {
+                         MessageBox.Show("Ошибка при удалении курса!\nПроверьте статус курса", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+
+                    }
                 }
             }
             else

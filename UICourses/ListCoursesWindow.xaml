@@ -3,10 +3,14 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:UICourses"
+        xmlns:local="clr-namespace:UICourses" 
         mc:Ignorable="d"
-        Title="Курсы CRUD" Height="450" Width="800"
-        WindowStartupLocation="CenterScreen">
+        Title="Курсы" Height="450" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        xmlns:converters="clr-namespace:UICourses.Converters">
+    <Window.Resources>
+        <converters:CourseStatusConverter x:Key="CourseStatusConverter"/>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -18,14 +22,35 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Path=ID}" Width="auto"/>
                 <DataGridTextColumn Header="Название" Binding="{Binding Path=Name}" Width="auto"/>
-                <DataGridTextColumn Header="Преподаватель" Binding="{Binding Path=Teacher.Name}" Width="auto"/>
+                <DataGridTextColumn Header="Преподаватель" Width="auto">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding StringFormat="{}{0} {1}">
+                            <Binding Path="Teacher.Surname"/>
+                            <Binding Path="Teacher.Name"/>
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="День и время проведения" Width="auto">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding StringFormat="{}{0}, {1:HH\:mm} - {2:HH\:mm}">
+                            <Binding Path="Day"/>
+                            <Binding Path="StartTime"/>
+                            <Binding Path="EndTime"/>
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
                 <DataGridTextColumn Header="Дата создания" Binding="{Binding Path=DateCreate, StringFormat='dd.MM.yyyy'}" Width="auto"/>
-                <DataGridTextColumn Header="Дата начала" Binding="{Binding Path=StartDate, StringFormat='dd.MM.yyyy'}" Width="auto"/>
-                <DataGridTextColumn Header="Дата окончания" Binding="{Binding Path=EndDate, StringFormat='dd.MM.yyyy'}" Width="auto"/>
-                <DataGridTextColumn Header="Длительность" Binding="{Binding Path=Duration}" Width="auto"/>
+                <DataGridTextColumn Header="Сроки проведения" Width="auto">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding StringFormat="{}{0:dd.MM.yyyy} - {1:dd.MM.yyyy}">
+                            <Binding Path="StartDate"/>
+                            <Binding Path="EndDate"/>
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
                 <DataGridTextColumn Header="Макс. студентов" Binding="{Binding Path=MaxStudents}" Width="auto"/>
                 <DataGridTextColumn Header="Описание" Binding="{Binding Path=Description}" Width="auto"/>
-                <DataGridTextColumn Header="Активность" Binding="{Binding Path=IsActivity}" Width="*"/>
+                <DataGridTextColumn Header="Активность" Binding="{Binding Path=Status, Converter={StaticResource CourseStatusConverter}}" Width="auto"/>
             </DataGrid.Columns>
         </DataGrid>
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
