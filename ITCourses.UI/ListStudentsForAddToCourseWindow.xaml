@@ -1,0 +1,28 @@
+﻿<Window x:Class="UICourses.ListStudentsForAddToCourseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UICourses"
+        mc:Ignorable="d"
+        Title="ListStudentsForAddToCourseWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+            <TextBox Name="NameTextBox" Margin="10"/>
+            <TextBox Name="MaxStudentsTextBox" Margin=" 10 0 10 10"/>
+            <TextBox Name="CountStudentsTextBox" Margin="10 0 10 10"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="300" Width="200">
+                <StackPanel x:Name="StudentsList" Margin="5"/>
+            </ScrollViewer>
+            <TextBox Name="AllStudentsInCourseTextBox" Height="50" Margin="10"/>
+            <Button Content="Сохранить" Height="50" Margin="10"
+                    />
+        </StackPanel>
+    </Grid>
+</Window>

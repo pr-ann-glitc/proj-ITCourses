@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ClassesLibr\Domain.csproj" />
-    <ProjectReference Include="..\Data.Interfaces\Data.Interfaces.csproj" />
+    <ProjectReference Include="..\ITCourses.Data.Interfaces\ITCourses.Data.Interfaces.csproj" />
+    <ProjectReference Include="..\ITCourses.Domain\ITCourses.Domain.csproj" />
   </ItemGroup>
 
 </Project>

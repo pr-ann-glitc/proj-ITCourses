@@ -1,0 +1,36 @@
+﻿<Window x:Class="UICourses.ListStudentsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UICourses"
+        mc:Ignorable="d"
+        Title="ListStudentsWindow" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DataGrid Name="ListOfStudents" AutoGenerateColumns="False" Margin="10"
+          HorizontalAlignment="Stretch"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Path=ID}" Width="auto"/>
+                <DataGridTextColumn Header="Фамилия" Binding="{Binding Path=Surname}" Width="auto"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding Path=FirstName}" Width="auto"/>
+                <DataGridTextColumn Header="Отчество" Binding="{Binding Path=LastName}" Width="auto"/>
+                <DataGridTextColumn Header="Количество курсов" Binding="{Binding Path=StudentsAndCourses.Count}" Width="auto"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Path=Email}" Width="auto"/>
+                <DataGridTextColumn Header="Номер телефона" Binding="{Binding Path=PhoneNumber}" Width="auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button Content="Добавить студента" Click="AddStudent_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Редактировать" Click="EditStudent_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Удалить" Click="DeleteStudent_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Назад в меню" Click="BackToMenu_Click" Margin="5" Padding="10,5"/>
+        </StackPanel>
+    </Grid>
+</Window>

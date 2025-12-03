@@ -1,12 +1,5 @@
-﻿using ClassesLibr;
-using Data.Interfaces;
-using Domain;
+﻿using Data.Interfaces;
 using Domain.Statistics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ITCourses.Services
 {
