@@ -6,7 +6,11 @@
         xmlns:local="clr-namespace:UICourses"
         mc:Ignorable="d"
         Title="ListStudentsWindow" Height="450" Width="800"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        xmlns:converters="clr-namespace:UICourses.Converters">
+    <Window.Resources>
+        <converters:SubscriptionStatusConverter x:Key="SubscriptionStatusConverter"/>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -15,7 +19,9 @@
 
         <DataGrid Name="ListOfStudents" AutoGenerateColumns="False" Margin="10"
           HorizontalAlignment="Stretch"
-                  IsReadOnly="True">
+                  IsReadOnly="True"
+                  SelectionChanged="SelectedItem_Grid"
+                  SelectionMode="Single">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Path=ID}" Width="auto"/>
                 <DataGridTextColumn Header="Фамилия" Binding="{Binding Path=Surname}" Width="auto"/>
@@ -24,13 +30,33 @@
                 <DataGridTextColumn Header="Количество курсов" Binding="{Binding Path=StudentsAndCourses.Count}" Width="auto"/>
                 <DataGridTextColumn Header="Email" Binding="{Binding Path=Email}" Width="auto"/>
                 <DataGridTextColumn Header="Номер телефона" Binding="{Binding Path=PhoneNumber}" Width="auto"/>
+                <DataGridTextColumn Header="Подписка" Binding="{Binding Path=PaymentDetails.SubscriptionStatus, Converter={StaticResource SubscriptionStatusConverter}}" Width="auto"/>
             </DataGrid.Columns>
         </DataGrid>
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-            <Button Content="Добавить студента" Click="AddStudent_Click" Margin="5" Padding="10,5"/>
-            <Button Content="Редактировать" Click="EditStudent_Click" Margin="5" Padding="10,5"/>
-            <Button Content="Удалить" Click="DeleteStudent_Click" Margin="5" Padding="10,5"/>
-            <Button Content="Назад в меню" Click="BackToMenu_Click" Margin="5" Padding="10,5"/>
+        <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Height="35" Visibility="Collapsed"
+                    Name="CreateSchedule"
+                    Click="CreateScheduleButton_Click"
+                    Content="Расписание на неделю"
+                    Width="245"
+                    Margin="10 10 10 0">
+                </Button>
+                <Button Height="35" Visibility="Collapsed"
+                    Name="Subscription"
+                    Click="SubscriptionButton_Click"
+                    Content="Проверка подписки"
+                    Width="245"
+                    Margin="10 10 10 0">
+                </Button>   
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Добавить студента" Click="AddStudent_Click" Margin="5" Width="120" Height="35"/>
+                <Button Content="Редактировать" Click="EditStudent_Click" Margin="5" Width="120" Height="35"/>
+                <Button Content="Удалить" Click="DeleteStudent_Click" Margin="5" Width="120" Height="35"/>
+                <Button Content="Назад в меню" Click="BackToMenu_Click" Margin="5" Width="120" Height="35"/>
+            </StackPanel>
+            
         </StackPanel>
     </Grid>
 </Window>

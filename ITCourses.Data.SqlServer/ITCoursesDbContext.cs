@@ -31,11 +31,21 @@ namespace ITCourses.Data.SqlServer
                .WithMany(c => c.StudentsAndCourses)
                .HasForeignKey(sc => sc.CourseID)
                .OnDelete(DeleteBehavior.Cascade);
-            modelBuilder.Entity<StudentsPaymentDetails>()
-               .HasOne(spd => spd.Student)
-               .WithOne(s => s.PaymentDetails)
-               .HasForeignKey<StudentsPaymentDetails>(spd => spd.StudentID)
-               .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<StudentsAndCourses>(entity =>
+            {
+                entity.HasKey(e => e.StudentsAndCoursesID);
+
+                entity.HasIndex(e => new { e.StudentID, e.CourseID })
+                      .IsUnique();
+
+                entity.HasOne(e => e.Student)
+                      .WithMany(s => s.StudentsAndCourses)
+                      .HasForeignKey(e => e.StudentID);
+
+                entity.HasOne(e => e.Course)
+                      .WithMany(c => c.StudentsAndCourses)
+                      .HasForeignKey(e => e.CourseID);
+            });
         }
     }
 }

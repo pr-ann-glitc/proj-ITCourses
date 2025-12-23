@@ -14,7 +14,8 @@
         </Grid.RowDefinitions>
 
         <DataGrid Name="ListOfTeachers" AutoGenerateColumns="False" Margin="10"
-              HorizontalAlignment="Stretch">
+              HorizontalAlignment="Stretch"
+                  IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Path=ID}" Width="auto"/>
                 <DataGridTextColumn Header="Фамилия" Binding="{Binding Path=Surname}" Width="auto"/>

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UICourses" 
         mc:Ignorable="d"
-        Title="Курсы" Height="450" Width="1000"
+        Title="Курсы" Height="600" Width="1300"
         WindowStartupLocation="CenterScreen"
         xmlns:converters="clr-namespace:UICourses.Converters">
     <Window.Resources>
@@ -18,7 +18,10 @@
         </Grid.RowDefinitions>
 
         <DataGrid Name="ListOfCourses" AutoGenerateColumns="False" Margin="10"
-                  HorizontalAlignment="Stretch">
+                  HorizontalAlignment="Stretch"
+                  IsReadOnly="True"
+                  SelectionChanged="SelectedItem_Grid"
+                  SelectionMode="Single">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Path=ID}" Width="auto"/>
                 <DataGridTextColumn Header="Название" Binding="{Binding Path=Name}" Width="auto"/>
@@ -54,11 +57,37 @@
                 <DataGridTextColumn Header="Активность" Binding="{Binding Path=Status, Converter={StaticResource CourseStatusConverter}}" Width="auto"/>
             </DataGrid.Columns>
         </DataGrid>
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-            <Button Content="Добавить курс" Click="AddCourse_Click" Margin="5" Padding="10,5"/>
-            <Button Content="Редактировать" Click="EditCourse_Click" Margin="5" Padding="10,5"/>
-            <Button Content="Удалить" Click="DeleteCourse_Click" Margin="5" Padding="10,5"/>
-            <Button Content="Назад в меню" Click="BackToMenu_Click" Margin="5" Padding="10,5"/>
+        <StackPanel Grid.Row="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Height="35" Visibility="Collapsed"
+                    Name="AddStudents"
+                    Click="AddStudentsToCourse_Click"
+                    Content="Добавить студентов на курс"
+                    Width="205"
+                    Margin="10 10 10 0">
+            </Button>
+            <Button Height="35" Visibility="Collapsed"
+                    Name="DeleteStudents"
+                    Click="DeleteStudents_Click"
+                    Content="Удалить студентов с курса"
+                    Width="205"
+                    Margin="10 10 10 0">
+            </Button>
+            <Button Height="35" Visibility="Collapsed"
+                    Name="SeeInfoOfCourse"
+                    Click="SeeStudents_Click"
+                    Content="Студенты курса"
+                    Width="205"
+                    Margin="10 10 10 0">    
+            </Button>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                <Button Content="Добавить курс" Click="AddCourse_Click" Margin="5" Width="100" Height="35"/>
+                <Button Content="Редактировать" Click="EditCourse_Click" Margin="5" Width="100" Height="35"/>
+                <Button Content="Удалить" Click="DeleteCourse_Click" Margin="5" Width="100" Height="35"/>
+                <Button Content="Назад в меню" Click="BackToMenu_Click" Margin="5" Width="100" Height="35"/>
+            </StackPanel>
         </StackPanel>
+        
     </Grid>
 </Window>

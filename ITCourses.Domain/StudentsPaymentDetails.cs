@@ -8,7 +8,7 @@ namespace Domain
 
 
         public string CardNumber { get; set; } // формат: XXXX-XXXX-XXXX-****
-        public DateTime ExpirationDate { get; set; }
+        public DateOnly ExpirationDate { get; set; }
         public int CVV { get; set; }
         public SubscriptionStatus SubscriptionStatus { get; set; }
         public virtual Student Student { get; set; }

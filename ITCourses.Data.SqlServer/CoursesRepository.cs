@@ -1,11 +1,12 @@
 ﻿using Data.Interfaces;
 using Domain;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
 namespace ITCourses.Data.SqlServer
 {
     public class CoursesRepository : ICoursesRepository
@@ -22,6 +23,7 @@ namespace ITCourses.Data.SqlServer
             _context.Courses.Add(course);
             _context.SaveChanges();
         }
+
         public Course GetByID(int id)
         {
             return _context.Courses.Include(c => c.Teacher)
@@ -35,6 +37,39 @@ namespace ITCourses.Data.SqlServer
             _context.SaveChanges();
             return true;
         }
+        public bool AddStudentToCourse(StudentsAndCourses studentCourse)
+        {
+            var course = _context.Courses
+                .Include(c => c.StudentsAndCourses)
+                .FirstOrDefault(c => c.ID == studentCourse.CourseID);
+
+            if (course == null) return false;
+
+            int currentStudents = course.StudentsAndCourses.Count;
+
+            if (currentStudents >= course.MaxStudents) return false;
+
+            bool alreadyExists = course.StudentsAndCourses
+                .Any(sc => sc.StudentID == studentCourse.StudentID);
+
+            if (alreadyExists) return false;
+
+            _context.StudentsAndCourses.Add(studentCourse);
+            _context.SaveChanges();
+            return true;
+        }
+
+        public bool RemoveStudentFromCourse(int studentId, int courseId)
+        {
+            var studentCourse = _context.StudentsAndCourses
+                .FirstOrDefault(sc => sc.StudentID == studentId && sc.CourseID == courseId);
+
+            if (studentCourse == null) return false;
+
+            _context.StudentsAndCourses.Remove(studentCourse);
+            _context.SaveChanges();
+            return true;
+        }
         public bool Delete(int id)
         {
             var course = _context.Courses.Find(id);
@@ -43,6 +78,8 @@ namespace ITCourses.Data.SqlServer
             _context.SaveChanges();
             return true;
         }
+
+        
         public List<Course> GetAll(CourseFilter filter)
         {
             var query = _context.Courses

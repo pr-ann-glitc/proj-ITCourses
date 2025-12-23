@@ -1,5 +1,6 @@
-﻿using Domain;
-using Data.Interfaces;
+﻿using Data.Interfaces;
+using Domain;
+using ITCourses.UI;
 using System.Windows;
 namespace UICourses
 {
@@ -32,7 +33,7 @@ namespace UICourses
         {
             mode = "add";
             AddOrEditCourseWindow addCourseWindow = new AddOrEditCourseWindow(_coursesRepository, _teachersRepository, _studentsRepository, mode);
-            
+
             if (addCourseWindow.ShowDialog() == true)
                 UpdateCourseRepository();
         }
@@ -69,7 +70,7 @@ namespace UICourses
                     }
                     else
                     {
-                         MessageBox.Show("Ошибка при удалении курса!\nПроверьте статус курса", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show("Ошибка при удалении курса!\nПроверьте статус курса", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
 
                     }
                 }
@@ -106,6 +107,73 @@ namespace UICourses
                 }
             }
             this.Close();
+        }
+
+
+        private void AddStudentsToCourse_Click(object sender, RoutedEventArgs e)
+        {
+            if (ListOfCourses.SelectedItem is Course selectedCourse)
+            {
+                if (selectedCourse.Status != CourseStatus.Done)
+                {
+                    ListStudentsForAddToCourseWindow listStudentsForAddToCourse = new ListStudentsForAddToCourseWindow(_coursesRepository, _studentsRepository, selectedCourse);
+
+                    if (listStudentsForAddToCourse.ShowDialog() == true)
+                        UpdateCourseRepository();
+                }
+                else
+                {
+                    MessageBox.Show("Нельзя добавить студентов на завершенный курс!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+
+                }
+            }
+            else
+            {
+                MessageBox.Show("Выберите курс для добавления студентов!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+
+
+        private void DeleteStudents_Click(object sender, RoutedEventArgs e)
+        {
+            if (ListOfCourses.SelectedItem is Course selectedCourse)
+            {
+                if (selectedCourse.Status != CourseStatus.Done)
+                {
+                    ListStudentsForDeleteWindow listStudentsForDeleteFromCourse = new ListStudentsForDeleteWindow(_coursesRepository, _studentsRepository, selectedCourse);
+
+                    if (listStudentsForDeleteFromCourse.ShowDialog() == true)
+                        UpdateCourseRepository();
+                }
+                else
+                {
+                    MessageBox.Show("Нельзя удалить студентов с завершенного курса!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Выберите курс для удаления студентов!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void SeeStudents_Click(object sender, RoutedEventArgs e)
+        {
+            if (ListOfCourses.SelectedItem is Course selectedCourse)
+            {
+                ViewCourseStudentsWindow studentsWindow = new ViewCourseStudentsWindow(selectedCourse, _studentsRepository);
+                studentsWindow.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Выберите курс для редактирования!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+        private void SelectedItem_Grid(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            AddStudents.Visibility = ListOfCourses.SelectedItem != null ? Visibility.Visible : Visibility.Collapsed;
+            DeleteStudents.Visibility = ListOfCourses.SelectedItem != null ? Visibility.Visible : Visibility.Collapsed;
+            SeeInfoOfCourse.Visibility = ListOfCourses.SelectedItem != null ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 }

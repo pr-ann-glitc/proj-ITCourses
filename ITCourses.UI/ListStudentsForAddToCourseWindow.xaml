@@ -5,24 +5,57 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UICourses"
         mc:Ignorable="d"
-        Title="ListStudentsForAddToCourseWindow" Height="450" Width="800">
+        Title="ListStudentsForAddToCourseWindow" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-        <StackPanel Grid.Row="0">
-            <TextBox Name="NameTextBox" Margin="10"/>
-            <TextBox Name="MaxStudentsTextBox" Margin=" 10 0 10 10"/>
-            <TextBox Name="CountStudentsTextBox" Margin="10 0 10 10"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel>
+            <TextBox Name="ForCourseName" Margin="10"/>
+            <Label Content="Максим. кол-во студентов"/>
+            <TextBox Name="CourseMaxStudents" Margin="10 0 10 10"/>
+            <Label Content="Сейчас на курсе"/>
+            <TextBox Name="CourseStudentsCount" Margin="10 0 10 10"/>
+            <Label Content="Свободных мест"/>
+            <TextBox Name="CourseFreeSlots" Margin="10 0 10 10"/>
+
         </StackPanel>
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="1">
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="300" Width="200">
-                <StackPanel x:Name="StudentsList" Margin="5"/>
-            </ScrollViewer>
-            <TextBox Name="AllStudentsInCourseTextBox" Height="50" Margin="10"/>
-            <Button Content="Сохранить" Height="50" Margin="10"
-                    />
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Label Content="Доступны для добавления:"
+                   Margin="10 0 0 0"/>
+            <ListBox Name="ListStudents" 
+                 ItemsSource="{Binding ListOfStudents}"
+                 SelectionMode="Extended"
+                 Margin="15 25 10 10">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding SeeStudent}" 
+                              IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                              Margin="2" Padding="5"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Center">
+                <Button Height="40" Width="100" Margin="10" Content="Сохранить"
+                        Click="SaveChange_Click"/>
+                <Button Height="40" Width="100" Margin="10" Content="Отмена"
+                        Click="Cansel_Click"/>
+            </StackPanel>
+        </Grid>
+        <StackPanel Grid.Column="2">
+            <Button Height="40" Width="100" Margin="10" Content="Выбрать всех" 
+                    Click="SelectAll_Click"/>
+            <Button Height="40" Width="100" Margin="10 0 10 10" Content="Сбросить выбор"
+                    Click="ClearSelect_Click"/>
         </StackPanel>
+        
     </Grid>
 </Window>

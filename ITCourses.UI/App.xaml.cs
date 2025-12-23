@@ -1,10 +1,8 @@
-﻿using Domain;
-using Data.Interfaces;
+﻿using Data.Interfaces;
+using Domain;
 using ITCourses.Data.SqlServer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using System.Configuration;
-using System.Data;
 using System.IO;
 using System.Text;
 using System.Windows;
@@ -61,8 +59,15 @@ namespace UICourses
 
             var surnames = new[]
             {
-                "Иванов", "Петров", "Сидоров", "Кузнецов", "Смирнов",
-                "Попов", "Васильев", "Фёдоров", "Михайлов", "Новиков"
+                "Иванов", "Петров", "Сидоров", "Смирнов", "Кузнецов", "Попов",
+                "Васильев", "Новиков", "Фёдоров", "Морозов", "Волков", "Алексеев",
+                "Лебедев", "Семёнов", "Егоров", "Павлов", "Козлов", "Степанов",
+                "Николаев", "Орлов", "Андреев", "Макаров", "Никитин", "Захаров",
+                "Зайцев", "Соловьёв", "Борисов", "Яковлев", "Григорьев", "Романов",
+                "Воробьёв", "Сергеев", "Тихонов", "Максимов", "Белов", "Калинин",
+                "Поляков", "Савельев", "Жуков", "Виноградов", "Богданов", "Власов",
+                "Михайлов", "Тарасов", "Беляев", "Комаров", "Щербаков", "Данилов", "Баранов",
+                "Герасимов"
             };
             var educations = new[]
             {
@@ -75,13 +80,16 @@ namespace UICourses
 
             var names = new[]
             {
-                "Александр", "Алексей", "Андрей", "Дмитрий", "Евгений",
-                "Максим", "Сергей", "Иван", "Михаил", "Владимир"
+                "Александр", "Максим", "Артём", "Михаил", "Иван",
+                "Дмитрий", "Кирилл", "Даниил", "Андрей", "Егор",
+                "Илья", "Алексей", "Матвей", "Тимофей", "Роман",
+                "Владимир", "Ярослав", "Никита", "Денис", "Сергей",
+                "Константин", "Павел", "Георгий", "Владислав", "Олег"
             };
 
-            for (int i = 0; i < 25; i++)
+            for (int i = 0; i < 50; i++)
             {
-                string _sur = surnames[random.Next(surnames.Length)];
+                string _sur = surnames[i];
                 string _nam = names[random.Next(names.Length)];
                 string surTranslit = Transliterate(_sur).ToLower();
                 string namTranslit = Transliterate(_nam).ToLower();
@@ -144,25 +152,26 @@ namespace UICourses
                 coursesRepository.AddNewCourse(course);
             }
 
-            
 
-            var firstnames = new[]
-            {
-                "Александр", "Алексей", "Андрей", "Дмитрий", "Евгений",
-                "Максим", "Сергей", "Иван", "Михаил", "Владимир"
-            };
+
+
 
             var lastnames = new[]
             {
-                "Александр", "Алексей", "Андрей", "Дмитрий", "Евгений",
-                "Максим", "Сергей", "Иван", "Михаил", "Владимир"
+                "Александрович", "Алексеевич", "Анатольевич",
+                "Андреевич", "Антонович", "Аркадьевич", "Артемович",
+                "Борисович", "Вадимович", "Валентинович", "Валерьевич",
+                "Васильевич", "Викторович", "Витальевич", "Владимирович",
+                "Владиславович", "Вячеславович", "Олегович", "Георгиевич",
+                "Григорьевич", "Данилович", "Денисович", "Дмитриевич", "Евгеньевич",
+                "Егорович", "Иванович", "Игоревич", "Ильич", "Константинович", "Леонидович"
             };
 
 
-            for (int i = 0; i < 25; i++)
+            for (int i = 0; i < 50; i++)
             {
-                string _sur = surnames[random.Next(surnames.Length)];
-                string _nam = firstnames[random.Next(firstnames.Length)];
+                string _sur = surnames[i];
+                string _nam = names[random.Next(names.Length)];
                 string surTranslit = Transliterate(_sur).ToLower();
                 string namTranslit = Transliterate(_nam).ToLower();
 
@@ -176,7 +185,7 @@ namespace UICourses
                 };
                 studentsRepository.AddNewStudent(student);
             }
-            
+
         }
         private string Transliterate(string text)
         {

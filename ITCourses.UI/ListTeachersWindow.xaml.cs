@@ -1,18 +1,6 @@
-﻿using Domain;
-using Data.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Data.Interfaces;
+using Domain;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace UICourses
 {
@@ -56,7 +44,7 @@ namespace UICourses
                 MessageBox.Show("Выберите преподавателя для редактирования!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
 
-            
+
         }
 
         private void DeleteTeacher_Click(object sender, RoutedEventArgs e)

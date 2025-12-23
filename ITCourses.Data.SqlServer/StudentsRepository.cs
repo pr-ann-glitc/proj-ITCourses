@@ -24,17 +24,32 @@ namespace ITCourses.Data.SqlServer
         }
         public Student GetByID(int id)
         {
-            return _context.Students.Include(s => s.StudentsAndCourses).FirstOrDefault(s => s.ID == id);
+            return _context.Students.Include(s => s.StudentsAndCourses).Include(s => s.PaymentDetails).FirstOrDefault(s => s.ID == id);
         }
         public List<Student> GetAllStudents()
         {
-            return _context.Students.Include(s => s.StudentsAndCourses).ToList();
+            return _context.Students.Include(s => s.StudentsAndCourses).Include(s => s.PaymentDetails).ToList();
         }
         public bool Update(Student student)
         {
-            var existing = _context.Students.Find(student.ID);
+            var existing = _context.Students.Include(s => s.PaymentDetails) // Важно: включаем PaymentDetails
+        .FirstOrDefault(s => s.ID == student.ID);
             if (existing == null) return false;
             existing.CopyFrom(student);
+            if (student.PaymentDetails != null)
+            {
+                if (existing.PaymentDetails == null)
+                {
+                    existing.PaymentDetails = student.PaymentDetails;
+                }
+                else
+                {
+                    existing.PaymentDetails.CardNumber = student.PaymentDetails.CardNumber;
+                    existing.PaymentDetails.ExpirationDate = student.PaymentDetails.ExpirationDate;
+                    existing.PaymentDetails.CVV = student.PaymentDetails.CVV;
+                    existing.PaymentDetails.SubscriptionStatus = student.PaymentDetails.SubscriptionStatus;
+                }
+            }
             _context.SaveChanges();
             return true;
         }

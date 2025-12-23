@@ -1,14 +1,11 @@
-﻿using Domain;
-using Data.Interfaces;
+﻿using Data.Interfaces;
+using Domain;
 using Domain.Statistics;
 using ITCourses.Services;
 using OxyPlot;
 using OxyPlot.Axes;
 using OxyPlot.Series;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -102,7 +99,7 @@ namespace UICourses
                     Content = teacher.TeacherName,
                     IsChecked = _selectedTeachers[teacher.TeacherID],
                     Margin = new Thickness(2),
-                    Tag = teacher.TeacherID 
+                    Tag = teacher.TeacherID
                 };
                 checkBox.Checked += TeacherCheckBox_Checked;
                 checkBox.Unchecked += TeacherCheckBox_Unchecked;
@@ -126,7 +123,7 @@ namespace UICourses
             }
         }
 
-        
+
         private void ApplyCourseFilter_Click(object sender, RoutedEventArgs e)
         {
             if (StartDate.HasValue && EndDate.HasValue && StartDate > EndDate)
@@ -135,7 +132,7 @@ namespace UICourses
                               MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-             LoadCourseStatistics();
+            LoadCourseStatistics();
         }
 
         private void ResetCourseFilter_Click(object sender, RoutedEventArgs e)
@@ -223,10 +220,10 @@ namespace UICourses
         {
             return status switch
             {
-                CourseStatus.Created => OxyColor.FromRgb(255, 165, 0), 
-                CourseStatus.InProgress => OxyColor.FromRgb(50, 205, 50), 
-                CourseStatus.Done => OxyColor.FromRgb(220, 20, 60), 
-                _ => OxyColors.Gray 
+                CourseStatus.Created => OxyColor.FromRgb(255, 165, 0),
+                CourseStatus.InProgress => OxyColor.FromRgb(50, 205, 50),
+                CourseStatus.Done => OxyColor.FromRgb(220, 20, 60),
+                _ => OxyColors.Gray
             };
         }
         private void LoadStatusChart(CourseFilter filter)
@@ -240,7 +237,7 @@ namespace UICourses
                 AngleSpan = 360,
                 StartAngle = 0
             };
-          
+
             foreach (var item in data)
             {
                 var statusName = CourseStatusConverter.ConvertStatus(item.Status);

@@ -22,7 +22,7 @@ namespace ITCourses.Data.SqlServer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ClassesLibr.Course", b =>
+            modelBuilder.Entity("Domain.Course", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -72,7 +72,7 @@ namespace ITCourses.Data.SqlServer.Migrations
                     b.ToTable("Courses");
                 });
 
-            modelBuilder.Entity("ClassesLibr.Student", b =>
+            modelBuilder.Entity("Domain.Student", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -105,35 +105,6 @@ namespace ITCourses.Data.SqlServer.Migrations
                     b.ToTable("Students");
                 });
 
-            modelBuilder.Entity("ClassesLibr.Teacher", b =>
-                {
-                    b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
-
-                    b.Property<string>("Education")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Surname")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("ID");
-
-                    b.ToTable("Teachers");
-                });
-
             modelBuilder.Entity("Domain.StudentsAndCourses", b =>
                 {
                     b.Property<int>("StudentsAndCoursesID")
@@ -152,7 +123,8 @@ namespace ITCourses.Data.SqlServer.Migrations
 
                     b.HasIndex("CourseID");
 
-                    b.HasIndex("StudentID");
+                    b.HasIndex("StudentID", "CourseID")
+                        .IsUnique();
 
                     b.ToTable("StudentsAndCourses");
                 });
@@ -189,9 +161,38 @@ namespace ITCourses.Data.SqlServer.Migrations
                     b.ToTable("StudentsPaymentDetails");
                 });
 
-            modelBuilder.Entity("ClassesLibr.Course", b =>
+            modelBuilder.Entity("Domain.Teacher", b =>
                 {
-                    b.HasOne("ClassesLibr.Teacher", "Teacher")
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("Education")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Surname")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Teachers");
+                });
+
+            modelBuilder.Entity("Domain.Course", b =>
+                {
+                    b.HasOne("Domain.Teacher", "Teacher")
                         .WithMany("Courses")
                         .HasForeignKey("TeacherID")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -202,13 +203,13 @@ namespace ITCourses.Data.SqlServer.Migrations
 
             modelBuilder.Entity("Domain.StudentsAndCourses", b =>
                 {
-                    b.HasOne("ClassesLibr.Course", "Course")
+                    b.HasOne("Domain.Course", "Course")
                         .WithMany("StudentsAndCourses")
                         .HasForeignKey("CourseID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ClassesLibr.Student", "Student")
+                    b.HasOne("Domain.Student", "Student")
                         .WithMany("StudentsAndCourses")
                         .HasForeignKey("StudentID")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -221,7 +222,7 @@ namespace ITCourses.Data.SqlServer.Migrations
 
             modelBuilder.Entity("Domain.StudentsPaymentDetails", b =>
                 {
-                    b.HasOne("ClassesLibr.Student", "Student")
+                    b.HasOne("Domain.Student", "Student")
                         .WithOne("PaymentDetails")
                         .HasForeignKey("Domain.StudentsPaymentDetails", "StudentID")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -230,20 +231,19 @@ namespace ITCourses.Data.SqlServer.Migrations
                     b.Navigation("Student");
                 });
 
-            modelBuilder.Entity("ClassesLibr.Course", b =>
+            modelBuilder.Entity("Domain.Course", b =>
                 {
                     b.Navigation("StudentsAndCourses");
                 });
 
-            modelBuilder.Entity("ClassesLibr.Student", b =>
+            modelBuilder.Entity("Domain.Student", b =>
                 {
-                    b.Navigation("PaymentDetails")
-                        .IsRequired();
+                    b.Navigation("PaymentDetails");
 
                     b.Navigation("StudentsAndCourses");
                 });
 
-            modelBuilder.Entity("ClassesLibr.Teacher", b =>
+            modelBuilder.Entity("Domain.Teacher", b =>
                 {
                     b.Navigation("Courses");
                 });

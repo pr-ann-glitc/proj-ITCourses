@@ -1,7 +1,7 @@
 ﻿using Data.Interfaces;
+using Domain;
 using System.Windows;
 using System.Windows.Controls;
-using Domain;
 
 namespace UICourses
 {
@@ -13,7 +13,7 @@ namespace UICourses
         private ICoursesRepository _coursesRepository;
         private ITeachersRepository _teachersRepository;
         private IStudentsRepository _studentsRepository;
-        private Course _courseToEdit;
+        private Course? _courseToEdit;
         private string _mode;
 
         public AddOrEditCourseWindow(ICoursesRepository coursesRepository, ITeachersRepository teachersRepository, IStudentsRepository studentsRepository, string mode)
@@ -137,7 +137,7 @@ namespace UICourses
                             return false;
                         }
                     }
-                    if (date < _courseToEdit.DateCreate && _mode == "edit")
+                    if (_mode == "edit" && date < _courseToEdit.DateCreate)
                     {
 
                         var result = MessageBox.Show("Дата начала не может быть раньше даты создания. Хотите использовать дату создания как дату начала?",
@@ -209,7 +209,6 @@ namespace UICourses
                             int.Parse(MaxTextBox.Text),
                             DescriptionTextBox.Text
                         );
-
                         _coursesRepository.AddNewCourse(course);
                         selectedTeacher.Courses.Add(course);
                         MessageBox.Show($"Курс {course.Name} успешно создан!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -276,12 +275,6 @@ namespace UICourses
         {
             this.DialogResult = false;
             this.Close();
-        }
-
-        private void AddStudentsButton_Click(object sender, RoutedEventArgs e)
-        { 
-            ListStudentsForAddToCourseWindow listStudentsForAddToCourse = new ListStudentsForAddToCourseWindow(_coursesRepository, _studentsRepository);
-            listStudentsForAddToCourse.ShowDialog();
         }
     }
 }

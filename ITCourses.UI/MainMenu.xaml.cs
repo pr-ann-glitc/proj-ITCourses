@@ -1,18 +1,6 @@
 ﻿using Data.Interfaces;
 using ITCourses.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace UICourses
 {
@@ -25,7 +13,7 @@ namespace UICourses
         private ITeachersRepository teachersRepository = null!;
         private IStudentsRepository studentsRepository = null!;
         private readonly StatisticService _statisticService;
-        
+
         public MainMenu(ICoursesRepository courses, ITeachersRepository teachers, IStudentsRepository students)
         {
             InitializeComponent();

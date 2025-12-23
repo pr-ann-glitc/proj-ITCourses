@@ -1,18 +1,6 @@
 ﻿using Data.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 using Domain;
+using System.Windows;
 
 namespace UICourses
 {
@@ -97,7 +85,15 @@ namespace UICourses
                             StudentPhoneNumberTextBox.Text,
                             StudentEmailTextBox.Text
                         );
-
+                       var paymentDetails = new StudentsPaymentDetails
+                        {
+                            StudentID = student.ID,
+                            CardNumber = "0000000000000000",
+                            ExpirationDate = DateOnly.Parse("01/01/0001"),
+                            CVV = 001,
+                            SubscriptionStatus = SubscriptionStatus.No
+                        };
+                        student.PaymentDetails = paymentDetails;
                         _studentsRepository.AddNewStudent(student);
                         MessageBox.Show($"Студент {student.Surname} {student.FirstName} {student.LastName} успешно добавлен!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                         this.DialogResult = true;

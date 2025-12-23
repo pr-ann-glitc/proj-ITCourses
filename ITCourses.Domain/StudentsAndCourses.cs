@@ -8,5 +8,10 @@ namespace Domain
         public virtual Course Course { get; set; }
         public int StudentID { get; set; }
         public int CourseID { get; set; }
+
+        public string SeeAllStudents
+        {
+            get { return $"{Student.Surname} {Student.FirstName} {Student.LastName}"; }
+        }
     }
 }

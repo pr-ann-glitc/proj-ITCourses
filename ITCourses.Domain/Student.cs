@@ -1,4 +1,7 @@
-﻿namespace Domain
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Domain
 {
     public class Student
     {
@@ -9,7 +12,14 @@
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
         public virtual ICollection<StudentsAndCourses> StudentsAndCourses { get; set; } = new List<StudentsAndCourses>();
-        public virtual StudentsPaymentDetails? PaymentDetails { get; set; }
+        public virtual StudentsPaymentDetails PaymentDetails { get; set; }
+        public bool HasActiveSubscription => PaymentDetails != null &&
+                                           PaymentDetails.SubscriptionStatus == SubscriptionStatus.Yes;
+
+        public bool HasPaymentRecord => PaymentDetails != null;
+
+        public bool CanSubscribe => PaymentDetails == null ||
+                                   PaymentDetails.SubscriptionStatus == SubscriptionStatus.No;
 
         public Student(string surname, string firstName, string lastName, string phoneNumber, string email)
         {
@@ -31,5 +41,10 @@
             PhoneNumber = student.PhoneNumber;
             Email = student.Email;
         }
+        public string SeeAllStudents
+        {
+            get { return $"{Surname} {FirstName} {LastName}"; }
+        }
+
     }
 }
