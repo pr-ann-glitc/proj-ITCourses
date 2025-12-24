@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:oxy="http://oxyplot.org/wpf"
         mc:Ignorable="d"
-        Title="Статистика" Height="700" Width="1000"
+        Title="Статистика" Height="800" Width="1000"
         WindowStartupLocation="CenterScreen">
 
     <Grid>
@@ -48,10 +48,12 @@
                                        SelectedDate="{Binding EndDate}"/>
                             <Button Grid.Column="4" Content="Применить" 
                                    Click="ApplyCourseFilter_Click" 
-                                   Margin="5" Padding="10,5"/>
+                                   Margin="5" Height="35" Width="80"
+                                   />
                             <Button Grid.Column="5" Content="Сбросить" 
                                    Click="ResetCourseFilter_Click" 
-                                   Margin="5" Padding="10,5"/>
+                                   Margin="5" Height="35" Width="80"
+                                    />
                         </Grid>
                     </GroupBox>
                     <GroupBox Grid.Row="1" Header="Распределение курсов по статусам">
@@ -80,18 +82,22 @@
                             <StackPanel Grid.Column="1" Orientation="Vertical" Margin="10,0,0,0">
                                 <Button Content="Выбрать всех" 
                                         Click="SelectAllTeachers_Click"
-                                        Margin="0,0,0,5" Padding="10,5"/>
+                                        Height="35" Width="120" Margin="5"
+                                        />
                                 <Button Content="Сбросить выбор" 
                                         Click="DeselectAllTeachers_Click"
-                                        Padding="10,5"/>
+                                        Height="35" Width="120" Margin="5"
+                                        />
                             </StackPanel>
                             <StackPanel Grid.Column="2" Orientation="Vertical" Margin="10,0,0,0">
                                 <Button Content="Применить фильтр" 
                                         Click="ApplyTeacherFilter_Click"
-                                        Margin="0,0,0,5" Padding="10,5"/>
+                                        Height="35" Width="120" Margin="5"
+                                       />
                                 <Button Content="Сбросить фильтр" 
                                         Click="ResetTeacherFilter_Click"
-                                        Padding="10,5"/>
+                                        Height="35" Width="120" Margin="5"
+                                        />
                             </StackPanel>
                         </Grid>
                     </GroupBox>
@@ -104,7 +110,8 @@
             </TabItem>
         </TabControl>
         <Button Grid.Row="2" Content="Назад в меню" Click="BackToMenu_Click" 
-               HorizontalAlignment="Center" Padding="20,5" Margin="10"
-               Width="120"/>
+               HorizontalAlignment="Center" Height="35" Margin="10"
+               Width="120"
+                />
     </Grid>
 </Window>

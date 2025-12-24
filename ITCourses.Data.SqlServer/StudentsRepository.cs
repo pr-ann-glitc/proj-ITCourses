@@ -32,7 +32,7 @@ namespace ITCourses.Data.SqlServer
         }
         public bool Update(Student student)
         {
-            var existing = _context.Students.Include(s => s.PaymentDetails) // Важно: включаем PaymentDetails
+            var existing = _context.Students.Include(s => s.PaymentDetails)
         .FirstOrDefault(s => s.ID == student.ID);
             if (existing == null) return false;
             existing.CopyFrom(student);

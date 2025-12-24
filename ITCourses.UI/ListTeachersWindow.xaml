@@ -5,17 +5,22 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UICourses"
         mc:Ignorable="d"
-        Title="ListTeachersWindow" Height="450" Width="800"
+        Title="Преподаватели" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
+
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-
+        <TextBlock Grid.Row="0" Text="Список преподавателей" 
+           FontSize="18" FontWeight="Bold"
+           HorizontalAlignment="Center"/>
         <DataGrid Name="ListOfTeachers" AutoGenerateColumns="False" Margin="10"
               HorizontalAlignment="Stretch"
-                  IsReadOnly="True">
+                  IsReadOnly="True"
+                  Grid.Row="1">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Path=ID}" Width="auto"/>
                 <DataGridTextColumn Header="Фамилия" Binding="{Binding Path=Surname}" Width="auto"/>
@@ -25,11 +30,11 @@
                 <DataGridTextColumn Header="Образование" Binding="{Binding Path=Education}" Width="auto"/>
             </DataGrid.Columns>
         </DataGrid>
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-            <Button Content="Добавить преподавателя" Click="AddTeacher_Click" Margin="5" Padding="10,5"/>
-            <Button Content="Редактировать" Click="EditTeacher_Click" Margin="5" Padding="10,5"/>
-            <Button Content="Удалить" Click="DeleteTeacher_Click" Margin="5" Padding="10,5"/>
-            <Button Content="Назад в меню" Click="BackToMenu_Click" Margin="5" Padding="10,5"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button Content="Добавить преподавателя" Click="AddTeacher_Click" Margin="5" Width="150" Height="30"/>
+            <Button Content="Редактировать" Click="EditTeacher_Click" Margin="5" Width="100" Height="30" />
+            <Button Content="Удалить" Click="DeleteTeacher_Click" Margin="5" Width="100" Height="30" />
+            <Button Content="Назад в меню" Click="BackToMenu_Click" Margin="5" Width="100" Height="30" />
         </StackPanel>
     </Grid>
 </Window>

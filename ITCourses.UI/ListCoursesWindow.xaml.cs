@@ -62,11 +62,18 @@ namespace UICourses
 
                 if (result == MessageBoxResult.Yes)
                 {
-
-                    if (_coursesRepository.Delete(selectedCourse.ID))
+                    if (selectedCourse.Status != CourseStatus.InProgress)
                     {
-                        UpdateCourseRepository();
-                        MessageBox.Show("Курс успешно удален!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                        if (_coursesRepository.Delete(selectedCourse.ID))
+                        {
+                            UpdateCourseRepository();
+                            MessageBox.Show("Курс успешно удален!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                        }
+                        else
+                        {
+                            MessageBox.Show("Ошибка при удалении курса!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+
+                        }
                     }
                     else
                     {

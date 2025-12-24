@@ -25,12 +25,6 @@
     <ProjectReference Include="..\ITCourses.Domain\ITCourses.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Update="appsettings.database.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-
   <ProjectExtensions><VisualStudio><UserProperties appsettings_1database_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
 
 </Project>

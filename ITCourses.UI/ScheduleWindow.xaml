@@ -5,8 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UICourses"
         mc:Ignorable="d"
-        Title="ScheduleWindow" Height="450" Width="800"
+        Title="Расписание" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
+
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -27,16 +28,16 @@
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Border Background="#E6F3FF" 
+                    <Border Background="AliceBlue" 
                             CornerRadius="5"
                             Margin="0,0,0,10"
                             Padding="10"
-                            BorderBrush="#CCCCCC"
+                            BorderBrush="MidnightBlue"
                             BorderThickness="1">
                         <StackPanel>
                             <TextBlock Text="{Binding DayTime}" 
                                        FontWeight="Bold"
-                                       Foreground="#0066CC"/>
+                                       Foreground="MidnightBlue"/>
 
                             <TextBlock Text="{Binding Name}" 
                                        FontSize="14"
@@ -45,7 +46,7 @@
 
                             <TextBlock Text="{Binding TeacherInfo}" 
                                        FontSize="12"
-                                       Foreground="#555555"/>
+                                       Foreground="DimGray"/>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
@@ -63,7 +64,8 @@
         <Button Grid.Row="3" Content="Закрыть" 
                 HorizontalAlignment="Center"
                 Margin="0,10,0,0" 
-                Padding="20,5" 
-                Click="CloseButton_Click"/>
+                Height="35" Width="100"
+                Click="CloseButton_Click"
+               />
     </Grid>
 </Window>

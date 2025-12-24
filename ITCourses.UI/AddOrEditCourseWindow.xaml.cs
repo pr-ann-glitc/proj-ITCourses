@@ -72,7 +72,7 @@ namespace UICourses
 
             if (TeacherComboBox.SelectedItem == null)
             {
-                MessageBox.Show("Вы не выбрали учителя!", "ОШИБКА", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Вы не выбрали преподавателя!", "ОШИБКА", MessageBoxButton.OK, MessageBoxImage.Error);
                 TeacherComboBox.Focus();
                 return false;
             }

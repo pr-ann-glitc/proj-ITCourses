@@ -5,8 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UICourses"
         mc:Ignorable="d"
-        Title="ListStudentsForAddToCourseWindow" Height="450" Width="800"
+        Title="Добавление студентов на курс" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
@@ -45,16 +46,20 @@
                 </ListBox>
             <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Center">
                 <Button Height="40" Width="100" Margin="10" Content="Сохранить"
-                        Click="SaveChange_Click"/>
+                        Click="SaveChange_Click"
+                        />
                 <Button Height="40" Width="100" Margin="10" Content="Отмена"
-                        Click="Cansel_Click"/>
+                        Click="Cansel_Click"
+                        />
             </StackPanel>
         </Grid>
         <StackPanel Grid.Column="2">
             <Button Height="40" Width="100" Margin="10" Content="Выбрать всех" 
-                    Click="SelectAll_Click"/>
+                    Click="SelectAll_Click"
+                    />
             <Button Height="40" Width="100" Margin="10 0 10 10" Content="Сбросить выбор"
-                    Click="ClearSelect_Click"/>
+                    Click="ClearSelect_Click"
+                    />
         </StackPanel>
         
     </Grid>

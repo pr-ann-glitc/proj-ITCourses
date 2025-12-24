@@ -5,22 +5,23 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ITCourses.UI"
         mc:Ignorable="d"
-        Title="ViewCourseStudentsWindow" Height="450" Width="400"
+        Title="Инфо о курсе" Height="450" Width="400"
         WindowStartupLocation="CenterScreen">
+    
     <StackPanel>
         <TextBlock Name="NameCourse" FontSize="30" HorizontalAlignment="Center"/>
 
-        <TextBlock x:Name="DescriptionTextBlock" Margin="5"
+        <TextBox x:Name="DescriptionTextBlock" Margin="5"
 VerticalAlignment="Center" Height="auto" />
         <TextBlock></TextBlock>
-        <TextBlock x:Name="TeacherCourseTextBlock" Margin="5"/>
+        <TextBox x:Name="TeacherCourseTextBlock" Margin="5"/>
 
-        <TextBlock x:Name="DurationTextBlock" Margin="5" 
+        <TextBox x:Name="DurationTextBlock" Margin="5" 
               VerticalAlignment="Center"/>
         
-        <TextBlock x:Name="InfoTextBlock" Margin="5"
+        <TextBox x:Name="InfoTextBlock" Margin="5"
  VerticalAlignment="Center"/>
-        <ListBox Name="ListStudents" MaxHeight="170"
+        <ListBox Name="ListStudents" MaxHeight="150"
                     ItemsSource="{Binding ListOfStudents}"
                     DisplayMemberPath="SeeAllStudents"
                     Margin="10 25 10 10">
@@ -28,6 +29,7 @@ VerticalAlignment="Center" Height="auto" />
         <Button x:Name="OKButton"
              Content="ОК"
              Height="50" Width="100"
-             Margin="0 10 10 10" Click="Exit_Click"/>
+             Margin="0 10 10 10" Click="Exit_Click"
+               />
     </StackPanel>
 </Window>

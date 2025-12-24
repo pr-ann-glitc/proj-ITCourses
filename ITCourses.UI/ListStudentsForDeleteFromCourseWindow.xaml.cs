@@ -111,7 +111,7 @@ namespace ITCourses.UI
                     }
                 }
 
-                MessageBox.Show($"Успешно удалено {selectedStudents.Count} студентов на курс",
+                MessageBox.Show($"Успешно",
                               "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 this.DialogResult = true;

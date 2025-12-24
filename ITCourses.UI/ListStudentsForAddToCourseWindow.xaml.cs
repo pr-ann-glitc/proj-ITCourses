@@ -134,7 +134,7 @@ namespace UICourses
                     }
                 }
 
-                MessageBox.Show($"Успешно добавлено {selectedStudents.Count} студентов на курс",
+                MessageBox.Show($"Успешно",
                               "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 this.DialogResult = true;

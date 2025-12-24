@@ -5,8 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UICourses"
         mc:Ignorable="d"
-        Title="PaymentWindow" Height="450" Width="400"
+        Title="Оплата" Height="450" Width="400"
         WindowStartupLocation="CenterScreen">
+
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -39,9 +40,9 @@
 
         <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Content="Оплатить" Click="PayButton_Click" 
-                    Margin="5" Padding="20,5" Background="LightGreen"/>
+                    Margin="5" Width="100" Height="40" />
             <Button Content="Отмена" Click="CancelButton_Click" 
-                    Margin="5" Padding="20,5"/>
+                    Margin="5" Width="100" Height="40"/>
         </StackPanel>
     </Grid>
 </Window>

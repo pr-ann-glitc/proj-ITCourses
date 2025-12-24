@@ -5,8 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UICourses"
         mc:Ignorable="d"
-        Title="AddOrEditStudentWindow" Height="350" Width="400"
+        Title="Студент" Height="350" Width="400"
         WindowStartupLocation="CenterScreen">
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -51,7 +52,9 @@ VerticalAlignment="Center"
             <Button Content="Сохранить" Height="50" Width="150" Margin="10" 
                    Click="CreateOrEditStudent_Click"
                    />
-            <Button Content="Отмена"  Height="50" Width="150" Margin="10" Click="CancelCreateOrEdit_Click"/>
+            <Button Content="Отмена"  Height="50" Width="150" Margin="10" 
+                    Click="CancelCreateOrEdit_Click"
+                    />
         </StackPanel>
     </Grid>
 </Window>

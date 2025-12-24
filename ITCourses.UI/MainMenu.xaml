@@ -5,8 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UICourses"
         mc:Ignorable="d"
-        Title="MainMenu" Height="450" Width="800"
-        WindowStartupLocation="CenterScreen">
+        Title="Главное меню" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen"
+        >
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -22,19 +24,23 @@
             <Button x:Name="OpenListCoursesWindowButton" Content="КУРСЫ"
         Click="OpenListCoursesButton_Click"
                     Width="300"
-                    Height="50" Margin="15"/>
+                    Height="50" Margin="15"
+                    />
             <Button x:Name="OpenListTeachersWindowButton" Content="ПРЕПОДАВАТЕЛИ"
 Click="OpenListTeachersButton_Click"
             Width="300"
-            Height="50" Margin=" 0 0 0 15"/>
+            Height="50" Margin=" 0 0 0 15"
+                    />
             <Button x:Name="OpenListStudentsWindowButton" Content="СТУДЕНТЫ"
 Click="OpenListStudentsButton_Click"
             Width="300"
-            Height="50" Margin="0 0 0 15"/>
+            Height="50" Margin="0 0 0 15"
+                    />
             <Button x:Name="OpenStatisticWindowButton" Content="CТАТИСТИКА"
 Click="OpenStatisticWindowButton_Click"
             Width="300"
-            Height="50" Margin="0 0 0 15"/>
+            Height="50" Margin="0 0 0 15"
+                    />
         </StackPanel>
         
     </Grid>
